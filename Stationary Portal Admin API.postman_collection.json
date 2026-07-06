@@ -1,0 +1,4317 @@
+{
+  "info": {
+    "_postman_id": "9ab1c650-fb36-4524-936f-c2a9a859a692",
+    "name": "Stationary Portal Admin API",
+    "description": "Complete API collection for Stationary Portal Admin (ASP.NET MVC 5 + Web API 2).\n\n**Authentication:** Most endpoints require an ASP.NET session. Login first via Account folder, then ensure the ASP.NET_SessionId cookie is sent (set sessionId collection variable).\n\n**Response format (REST APIs):**\n`json\n{ \"\"error\"\": \"\"false\"\", \"\"error_msg\"\": \"\"success\"\", \"\"data\"\": {} }\n`\n\n**Base URL:** Set \baseUrl to your IIS/IIS Express URL (e.g. http://localhost:44300).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "2343925",
+    "_collection_link": "https://go.postman.co/collection/2343925-9ab1c650-fb36-4524-936f-c2a9a859a692?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "01 - Account",
+      "item": [
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Cookie",
+                "value": "ASP.NET_SessionId={{sessionId}}",
+                "description": "Set after login via legacy Account/userAuth or browser session",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/account/login?userName={{userName}}&password={{password}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "account",
+                "login"
+              ],
+              "query": [
+                {
+                  "key": "userName",
+                  "value": "{{userName}}"
+                },
+                {
+                  "key": "password",
+                  "value": "{{password}}"
+                }
+              ]
+            },
+            "description": "Authenticate user. Session cookie required for subsequent API calls."
+          },
+          "response": []
+        },
+        {
+          "name": "Change Password",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Cookie",
+                "value": "ASP.NET_SessionId={{sessionId}}",
+                "description": "Set after login via legacy Account/userAuth or browser session",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"oldPassword\":  \"OldPass#123\",\r\n    \"UserID\":  \"1\",\r\n    \"newPassword\":  \"NewPass#123\"\r\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/account/password",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "account",
+                "password"
+              ]
+            },
+            "description": "Requires active session (UserID taken from session in API)."
+          },
+          "response": []
+        },
+        {
+          "name": "Reset Password",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Cookie",
+                "value": "ASP.NET_SessionId={{sessionId}}",
+                "description": "Set after login via legacy Account/userAuth or browser session",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/account/password/reset?newPassword=NewPass%23123",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "account",
+                "password",
+                "reset"
+              ],
+              "query": [
+                {
+                  "key": "newPassword",
+                  "value": "NewPass#123"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Logout",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Cookie",
+                "value": "ASP.NET_SessionId={{sessionId}}",
+                "description": "Set after login via legacy Account/userAuth or browser session",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/account/logout",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "account",
+                "logout"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "[Legacy] userAuth",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Cookie",
+                "value": "ASP.NET_SessionId={{sessionId}}",
+                "description": "Set after login via legacy Account/userAuth or browser session",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/Account/userAuth?UserName={{userName}}&Password={{password}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "Account",
+                "userAuth"
+              ],
+              "query": [
+                {
+                  "key": "UserName",
+                  "value": "{{userName}}"
+                },
+                {
+                  "key": "Password",
+                  "value": "{{password}}"
+                }
+              ]
+            },
+            "description": "Legacy MVC login - sets ASP.NET session cookie."
+          },
+          "response": []
+        }
+      ],
+      "description": "Login and password management"
+    },
+    {
+      "name": "02 - Master / Customers",
+      "item": [
+        {
+          "name": "Save Customer",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Cookie",
+                "value": "ASP.NET_SessionId={{sessionId}}",
+                "description": "Set after login via legacy Account/userAuth or browser session",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"Name\":  \"Test Company\",\r\n    \"id\":  0,\r\n    \"isActive\":  1\r\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/master/customers",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "master",
+                "customers"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Customers",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Cookie",
+                "value": "ASP.NET_SessionId={{sessionId}}",
+                "description": "Set after login via legacy Account/userAuth or browser session",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/master/customers",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "master",
+                "customers"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Customer By Id",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Cookie",
+                "value": "ASP.NET_SessionId={{sessionId}}",
+                "description": "Set after login via legacy Account/userAuth or browser session",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/master/customers/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "master",
+                "customers",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Bind Company Dropdown",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Cookie",
+                "value": "ASP.NET_SessionId={{sessionId}}",
+                "description": "Set after login via legacy Account/userAuth or browser session",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/master/customers/bind",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "master",
+                "customers",
+                "bind"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "02 - Master / Warehouses",
+      "item": [
+        {
+          "name": "Save Warehouse",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Cookie",
+                "value": "ASP.NET_SessionId={{sessionId}}",
+                "description": "Set after login via legacy Account/userAuth or browser session",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"WareHouseName\":  \"Main WH\",\r\n    \"CompanyID\":  1,\r\n    \"id\":  0,\r\n    \"isActive\":  1\r\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/master/warehouses",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "master",
+                "warehouses"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Warehouses",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Cookie",
+                "value": "ASP.NET_SessionId={{sessionId}}",
+                "description": "Set after login via legacy Account/userAuth or browser session",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/master/warehouses",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "master",
+                "warehouses"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Warehouse By Id",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Cookie",
+                "value": "ASP.NET_SessionId={{sessionId}}",
+                "description": "Set after login via legacy Account/userAuth or browser session",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/master/warehouses/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "master",
+                "warehouses",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Bind Warehouse Dropdown",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Cookie",
+                "value": "ASP.NET_SessionId={{sessionId}}",
+                "description": "Set after login via legacy Account/userAuth or browser session",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/master/warehouses/bind",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "master",
+                "warehouses",
+                "bind"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "02 - Master / Stores",
+      "item": [
+        {
+          "name": "Save Store",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Cookie",
+                "value": "ASP.NET_SessionId={{sessionId}}",
+                "description": "Set after login via legacy Account/userAuth or browser session",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"StoreName\":  \"Store 1\",\r\n    \"id\":  0,\r\n    \"isActive\":  1\r\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/master/stores",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "master",
+                "stores"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Stores",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Cookie",
+                "value": "ASP.NET_SessionId={{sessionId}}",
+                "description": "Set after login via legacy Account/userAuth or browser session",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/master/stores",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "master",
+                "stores"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Store By Id",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Cookie",
+                "value": "ASP.NET_SessionId={{sessionId}}",
+                "description": "Set after login via legacy Account/userAuth or browser session",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/master/stores/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "master",
+                "stores",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Bind Store Dropdown",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Cookie",
+                "value": "ASP.NET_SessionId={{sessionId}}",
+                "description": "Set after login via legacy Account/userAuth or browser session",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/master/stores/bind",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "master",
+                "stores",
+                "bind"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "02 - Master / Users & Roles",
+      "item": [
+        {
+          "name": "Save User",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Cookie",
+                "value": "ASP.NET_SessionId={{sessionId}}",
+                "description": "Set after login via legacy Account/userAuth or browser session",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"UserName\":  \"user@example.com\",\r\n    \"CompanyID\":  1,\r\n    \"id\":  0,\r\n    \"CustomerName\":  \"John Doe\"\r\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/master/users",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "master",
+                "users"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Users",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Cookie",
+                "value": "ASP.NET_SessionId={{sessionId}}",
+                "description": "Set after login via legacy Account/userAuth or browser session",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/master/users",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "master",
+                "users"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get User By Id",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Cookie",
+                "value": "ASP.NET_SessionId={{sessionId}}",
+                "description": "Set after login via legacy Account/userAuth or browser session",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/master/users/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "master",
+                "users",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Bind Roles",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Cookie",
+                "value": "ASP.NET_SessionId={{sessionId}}",
+                "description": "Set after login via legacy Account/userAuth or browser session",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/master/roles/bind",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "master",
+                "roles",
+                "bind"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Assign Role List",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Cookie",
+                "value": "ASP.NET_SessionId={{sessionId}}",
+                "description": "Set after login via legacy Account/userAuth or browser session",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/master/roles/assign",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "master",
+                "roles",
+                "assign"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Assign Role",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Cookie",
+                "value": "ASP.NET_SessionId={{sessionId}}",
+                "description": "Set after login via legacy Account/userAuth or browser session",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"NodeId\":  1,\r\n    \"isSelected\":  1,\r\n    \"RoleId\":  2\r\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/master/roles/assign",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "master",
+                "roles",
+                "assign"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "02 - Master / Advances",
+      "item": [
+        {
+          "name": "Set Customer Advance",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Cookie",
+                "value": "ASP.NET_SessionId={{sessionId}}",
+                "description": "Set after login via legacy Account/userAuth or browser session",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"Amount\":  \"1000\",\r\n    \"CustID\":  1,\r\n    \"id\":  0\r\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/master/advances",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "master",
+                "advances"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Advances By Customer",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Cookie",
+                "value": "ASP.NET_SessionId={{sessionId}}",
+                "description": "Set after login via legacy Account/userAuth or browser session",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/master/advances/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "master",
+                "advances",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Customer Balances",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Cookie",
+                "value": "ASP.NET_SessionId={{sessionId}}",
+                "description": "Set after login via legacy Account/userAuth or browser session",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/master/advances/balance",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "master",
+                "advances",
+                "balance"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Advance Detail",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Cookie",
+                "value": "ASP.NET_SessionId={{sessionId}}",
+                "description": "Set after login via legacy Account/userAuth or browser session",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/master/advances/detail/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "master",
+                "advances",
+                "detail",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "02 - Master / Couriers",
+      "item": [
+        {
+          "name": "Save Courier",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Cookie",
+                "value": "ASP.NET_SessionId={{sessionId}}",
+                "description": "Set after login via legacy Account/userAuth or browser session",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/master/couriers?id=0&courierName=BlueDart&mobile=9999999999&courierAddress=Mumbai&active=1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "master",
+                "couriers"
+              ],
+              "query": [
+                {
+                  "key": "id",
+                  "value": "0"
+                },
+                {
+                  "key": "courierName",
+                  "value": "BlueDart"
+                },
+                {
+                  "key": "mobile",
+                  "value": "9999999999"
+                },
+                {
+                  "key": "courierAddress",
+                  "value": "Mumbai"
+                },
+                {
+                  "key": "active",
+                  "value": "1"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Couriers",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Cookie",
+                "value": "ASP.NET_SessionId={{sessionId}}",
+                "description": "Set after login via legacy Account/userAuth or browser session",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/master/couriers",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "master",
+                "couriers"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Courier By Id",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Cookie",
+                "value": "ASP.NET_SessionId={{sessionId}}",
+                "description": "Set after login via legacy Account/userAuth or browser session",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/master/couriers/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "master",
+                "couriers",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "02 - Master / Notifications",
+      "item": [
+        {
+          "name": "Save Notification",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Cookie",
+                "value": "ASP.NET_SessionId={{sessionId}}",
+                "description": "Set after login via legacy Account/userAuth or browser session",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/master/notifications?id=0&customers=1,2&message=Test notification&isActive=1&dateRange=2024-01-01/2024-12-31&listName=all",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "master",
+                "notifications"
+              ],
+              "query": [
+                {
+                  "key": "id",
+                  "value": "0"
+                },
+                {
+                  "key": "customers",
+                  "value": "1,2"
+                },
+                {
+                  "key": "message",
+                  "value": "Test notification"
+                },
+                {
+                  "key": "isActive",
+                  "value": "1"
+                },
+                {
+                  "key": "dateRange",
+                  "value": "2024-01-01/2024-12-31"
+                },
+                {
+                  "key": "listName",
+                  "value": "all"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Notifications",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Cookie",
+                "value": "ASP.NET_SessionId={{sessionId}}",
+                "description": "Set after login via legacy Account/userAuth or browser session",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/master/notifications",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "master",
+                "notifications"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Mark Notification Read",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Cookie",
+                "value": "ASP.NET_SessionId={{sessionId}}",
+                "description": "Set after login via legacy Account/userAuth or browser session",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/master/notifications/1/read",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "master",
+                "notifications",
+                "1",
+                "read"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "02 - Master / Products",
+      "item": [
+        {
+          "name": "Get Products",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Cookie",
+                "value": "ASP.NET_SessionId={{sessionId}}",
+                "description": "Set after login via legacy Account/userAuth or browser session",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/master/products",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "master",
+                "products"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Save Product",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Cookie",
+                "value": "ASP.NET_SessionId={{sessionId}}",
+                "description": "Set after login via legacy Account/userAuth or browser session",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"ProductName\":  \"Sample Product\",\r\n    \"id\":  0,\r\n    \"SKU\":  \"SKU001\"\r\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/master/products",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "master",
+                "products"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Set Product Status",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Cookie",
+                "value": "ASP.NET_SessionId={{sessionId}}",
+                "description": "Set after login via legacy Account/userAuth or browser session",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/master/products/1/status?value=1&state=MH",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "master",
+                "products",
+                "1",
+                "status"
+              ],
+              "query": [
+                {
+                  "key": "value",
+                  "value": "1"
+                },
+                {
+                  "key": "state",
+                  "value": "MH"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Set Product Limit",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Cookie",
+                "value": "ASP.NET_SessionId={{sessionId}}",
+                "description": "Set after login via legacy Account/userAuth or browser session",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/master/products/limit?sku=SKU001&limit=10",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "master",
+                "products",
+                "limit"
+              ],
+              "query": [
+                {
+                  "key": "sku",
+                  "value": "SKU001"
+                },
+                {
+                  "key": "limit",
+                  "value": "10"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "02 - Master / Discounts",
+      "item": [
+        {
+          "name": "Set Discount",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Cookie",
+                "value": "ASP.NET_SessionId={{sessionId}}",
+                "description": "Set after login via legacy Account/userAuth or browser session",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "[\"SKU001\",\"SKU002\"]"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/master/discounts?id=0&customers=1&message=10% off&isActive=1&dateRange=2024-01-01/2024-12-31&listName=promo",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "master",
+                "discounts"
+              ],
+              "query": [
+                {
+                  "key": "id",
+                  "value": "0"
+                },
+                {
+                  "key": "customers",
+                  "value": "1"
+                },
+                {
+                  "key": "message",
+                  "value": "10% off"
+                },
+                {
+                  "key": "isActive",
+                  "value": "1"
+                },
+                {
+                  "key": "dateRange",
+                  "value": "2024-01-01/2024-12-31"
+                },
+                {
+                  "key": "listName",
+                  "value": "promo"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Discounts",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Cookie",
+                "value": "ASP.NET_SessionId={{sessionId}}",
+                "description": "Set after login via legacy Account/userAuth or browser session",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/master/discounts",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "master",
+                "discounts"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "02 - Master / Shopify",
+      "item": [
+        {
+          "name": "Pull Shopify Products",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Cookie",
+                "value": "ASP.NET_SessionId={{sessionId}}",
+                "description": "Set after login via legacy Account/userAuth or browser session",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/master/shopify/pull",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "master",
+                "shopify",
+                "pull"
+              ]
+            },
+            "description": "Syncs products from Shopify API into database."
+          },
+          "response": []
+        },
+        {
+          "name": "Sync Shopify JSON",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Cookie",
+                "value": "ASP.NET_SessionId={{sessionId}}",
+                "description": "Set after login via legacy Account/userAuth or browser session",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"products\":[]}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/master/shopify/sync",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "master",
+                "shopify",
+                "sync"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Shopify Data",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Cookie",
+                "value": "ASP.NET_SessionId={{sessionId}}",
+                "description": "Set after login via legacy Account/userAuth or browser session",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/master/shopify",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "master",
+                "shopify"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "02 - Master / Lookups",
+      "item": [
+        {
+          "name": "Bind Status",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Cookie",
+                "value": "ASP.NET_SessionId={{sessionId}}",
+                "description": "Set after login via legacy Account/userAuth or browser session",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/master/lookups/status?status=0",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "master",
+                "lookups",
+                "status"
+              ],
+              "query": [
+                {
+                  "key": "status",
+                  "value": "0"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Bind Assign To",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Cookie",
+                "value": "ASP.NET_SessionId={{sessionId}}",
+                "description": "Set after login via legacy Account/userAuth or browser session",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/master/lookups/assign-to",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "master",
+                "lookups",
+                "assign-to"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Bind Customers",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Cookie",
+                "value": "ASP.NET_SessionId={{sessionId}}",
+                "description": "Set after login via legacy Account/userAuth or browser session",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/master/lookups/customers",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "master",
+                "lookups",
+                "customers"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Bind Services",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Cookie",
+                "value": "ASP.NET_SessionId={{sessionId}}",
+                "description": "Set after login via legacy Account/userAuth or browser session",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/master/lookups/services",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "master",
+                "lookups",
+                "services"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Bind Country/State/City",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Cookie",
+                "value": "ASP.NET_SessionId={{sessionId}}",
+                "description": "Set after login via legacy Account/userAuth or browser session",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/master/lookups/csc?id=0&type=country",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "master",
+                "lookups",
+                "csc"
+              ],
+              "query": [
+                {
+                  "key": "id",
+                  "value": "0"
+                },
+                {
+                  "key": "type",
+                  "value": "country"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Bind Multi Select",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Cookie",
+                "value": "ASP.NET_SessionId={{sessionId}}",
+                "description": "Set after login via legacy Account/userAuth or browser session",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/master/lookups/multiselect?type1=dept&type2=emp",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "master",
+                "lookups",
+                "multiselect"
+              ],
+              "query": [
+                {
+                  "key": "type1",
+                  "value": "dept"
+                },
+                {
+                  "key": "type2",
+                  "value": "emp"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Bind Employees",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Cookie",
+                "value": "ASP.NET_SessionId={{sessionId}}",
+                "description": "Set after login via legacy Account/userAuth or browser session",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/master/lookups/employees?type=sales&dept=1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "master",
+                "lookups",
+                "employees"
+              ],
+              "query": [
+                {
+                  "key": "type",
+                  "value": "sales"
+                },
+                {
+                  "key": "dept",
+                  "value": "1"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "03 - Orders",
+      "item": [
+        {
+          "name": "Search Customers",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Cookie",
+                "value": "ASP.NET_SessionId={{sessionId}}",
+                "description": "Set after login via legacy Account/userAuth or browser session",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/orders/customers/search?prefix=test",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "orders",
+                "customers",
+                "search"
+              ],
+              "query": [
+                {
+                  "key": "prefix",
+                  "value": "test"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Products For Order",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Cookie",
+                "value": "ASP.NET_SessionId={{sessionId}}",
+                "description": "Set after login via legacy Account/userAuth or browser session",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/orders/products?category=1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "orders",
+                "products"
+              ],
+              "query": [
+                {
+                  "key": "category",
+                  "value": "1"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Add To Cart",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Cookie",
+                "value": "ASP.NET_SessionId={{sessionId}}",
+                "description": "Set after login via legacy Account/userAuth or browser session",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"UploadedImg\":  \"\",\r\n    \"SKUNM\":  \"Product\",\r\n    \"SKU\":  \"SKU001\",\r\n    \"discount\":  \"\",\r\n    \"Remark\":  \"\",\r\n    \"Qty\":  \"2\",\r\n    \"newDesc\":  \"\",\r\n    \"CustomerID\":  1\r\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/orders/cart",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "orders",
+                "cart"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Cart",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Cookie",
+                "value": "ASP.NET_SessionId={{sessionId}}",
+                "description": "Set after login via legacy Account/userAuth or browser session",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/orders/cart/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "orders",
+                "cart",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Remove Cart Item",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Cookie",
+                "value": "ASP.NET_SessionId={{sessionId}}",
+                "description": "Set after login via legacy Account/userAuth or browser session",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/orders/cart/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "orders",
+                "cart",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Reset Cart",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Cookie",
+                "value": "ASP.NET_SessionId={{sessionId}}",
+                "description": "Set after login via legacy Account/userAuth or browser session",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/orders/cart/reset/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "orders",
+                "cart",
+                "reset",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Place Order",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Cookie",
+                "value": "ASP.NET_SessionId={{sessionId}}",
+                "description": "Set after login via legacy Account/userAuth or browser session",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"orderID\":  \"ORD-001\",\r\n    \"CustomerID\":  1,\r\n    \"isApp\":  0\r\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/orders",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "orders"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get New Order Id",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Cookie",
+                "value": "ASP.NET_SessionId={{sessionId}}",
+                "description": "Set after login via legacy Account/userAuth or browser session",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/orders/new-id?storeId=1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "orders",
+                "new-id"
+              ],
+              "query": [
+                {
+                  "key": "storeId",
+                  "value": "1"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Customer Balance",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Cookie",
+                "value": "ASP.NET_SessionId={{sessionId}}",
+                "description": "Set after login via legacy Account/userAuth or browser session",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/orders/balance/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "orders",
+                "balance",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get New Invoice Id",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Cookie",
+                "value": "ASP.NET_SessionId={{sessionId}}",
+                "description": "Set after login via legacy Account/userAuth or browser session",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/orders/invoice/new?storeName=Store-1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "orders",
+                "invoice",
+                "new"
+              ],
+              "query": [
+                {
+                  "key": "storeName",
+                  "value": "Store-1"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Orders",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Cookie",
+                "value": "ASP.NET_SessionId={{sessionId}}",
+                "description": "Set after login via legacy Account/userAuth or browser session",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"createdBy\":  0,\r\n    \"status\":  \"1\",\r\n    \"roleID\":  0\r\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/orders/list",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "orders",
+                "list"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Completed Orders",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Cookie",
+                "value": "ASP.NET_SessionId={{sessionId}}",
+                "description": "Set after login via legacy Account/userAuth or browser session",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"status\":  \"4\"\r\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/orders/completed?fromDate=2024-01-01&toDate=2024-12-31&dept=&emp=",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "orders",
+                "completed"
+              ],
+              "query": [
+                {
+                  "key": "fromDate",
+                  "value": "2024-01-01"
+                },
+                {
+                  "key": "toDate",
+                  "value": "2024-12-31"
+                },
+                {
+                  "key": "dept",
+                  "value": ""
+                },
+                {
+                  "key": "emp",
+                  "value": ""
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Pending Approval Orders",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Cookie",
+                "value": "ASP.NET_SessionId={{sessionId}}",
+                "description": "Set after login via legacy Account/userAuth or browser session",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n\r\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/orders/pending-approval",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "orders",
+                "pending-approval"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Order",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Cookie",
+                "value": "ASP.NET_SessionId={{sessionId}}",
+                "description": "Set after login via legacy Account/userAuth or browser session",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/orders/1?remark=Approved&isApproved=1&status=2",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "orders",
+                "1"
+              ],
+              "query": [
+                {
+                  "key": "remark",
+                  "value": "Approved"
+                },
+                {
+                  "key": "isApproved",
+                  "value": "1"
+                },
+                {
+                  "key": "status",
+                  "value": "2"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update GoDown Verification",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Cookie",
+                "value": "ASP.NET_SessionId={{sessionId}}",
+                "description": "Set after login via legacy Account/userAuth or browser session",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/orders/1/godown?assignTo=1&remark=OK&isApproved=1&param1=",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "orders",
+                "1",
+                "godown"
+              ],
+              "query": [
+                {
+                  "key": "assignTo",
+                  "value": "1"
+                },
+                {
+                  "key": "remark",
+                  "value": "OK"
+                },
+                {
+                  "key": "isApproved",
+                  "value": "1"
+                },
+                {
+                  "key": "param1",
+                  "value": ""
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Pending Order",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Cookie",
+                "value": "ASP.NET_SessionId={{sessionId}}",
+                "description": "Set after login via legacy Account/userAuth or browser session",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/orders/1/pending?remark=&apdQty=1&isApproved=1&status=2",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "orders",
+                "1",
+                "pending"
+              ],
+              "query": [
+                {
+                  "key": "remark",
+                  "value": ""
+                },
+                {
+                  "key": "apdQty",
+                  "value": "1"
+                },
+                {
+                  "key": "isApproved",
+                  "value": "1"
+                },
+                {
+                  "key": "status",
+                  "value": "2"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Invoice",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Cookie",
+                "value": "ASP.NET_SessionId={{sessionId}}",
+                "description": "Set after login via legacy Account/userAuth or browser session",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/orders/1/invoice?courierId=1&invoiceNo=INV001&tallyInvoiceNo=T001&isApproved=1&status=3&ewayBillNo=",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "orders",
+                "1",
+                "invoice"
+              ],
+              "query": [
+                {
+                  "key": "courierId",
+                  "value": "1"
+                },
+                {
+                  "key": "invoiceNo",
+                  "value": "INV001"
+                },
+                {
+                  "key": "tallyInvoiceNo",
+                  "value": "T001"
+                },
+                {
+                  "key": "isApproved",
+                  "value": "1"
+                },
+                {
+                  "key": "status",
+                  "value": "3"
+                },
+                {
+                  "key": "ewayBillNo",
+                  "value": ""
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Complete Order",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Cookie",
+                "value": "ASP.NET_SessionId={{sessionId}}",
+                "description": "Set after login via legacy Account/userAuth or browser session",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/orders/1/complete?status=4&isApproved=1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "orders",
+                "1",
+                "complete"
+              ],
+              "query": [
+                {
+                  "key": "status",
+                  "value": "4"
+                },
+                {
+                  "key": "isApproved",
+                  "value": "1"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Change Delivery Address",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Cookie",
+                "value": "ASP.NET_SessionId={{sessionId}}",
+                "description": "Set after login via legacy Account/userAuth or browser session",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/orders/1/delivery?endCustomer=Customer&deliveryAddress=123 St&deliveredTo=John&mobile=9999999999&pincode=400001&type=home&state=MH&city=Mumbai",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "orders",
+                "1",
+                "delivery"
+              ],
+              "query": [
+                {
+                  "key": "endCustomer",
+                  "value": "Customer"
+                },
+                {
+                  "key": "deliveryAddress",
+                  "value": "123 St"
+                },
+                {
+                  "key": "deliveredTo",
+                  "value": "John"
+                },
+                {
+                  "key": "mobile",
+                  "value": "9999999999"
+                },
+                {
+                  "key": "pincode",
+                  "value": "400001"
+                },
+                {
+                  "key": "type",
+                  "value": "home"
+                },
+                {
+                  "key": "state",
+                  "value": "MH"
+                },
+                {
+                  "key": "city",
+                  "value": "Mumbai"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Delivery Address",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Cookie",
+                "value": "ASP.NET_SessionId={{sessionId}}",
+                "description": "Set after login via legacy Account/userAuth or browser session",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/orders/1/delivery",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "orders",
+                "1",
+                "delivery"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Cancel Order",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Cookie",
+                "value": "ASP.NET_SessionId={{sessionId}}",
+                "description": "Set after login via legacy Account/userAuth or browser session",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/orders/1/cancel?remark=Cancelled&amount=0&status=5",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "orders",
+                "1",
+                "cancel"
+              ],
+              "query": [
+                {
+                  "key": "remark",
+                  "value": "Cancelled"
+                },
+                {
+                  "key": "amount",
+                  "value": "0"
+                },
+                {
+                  "key": "status",
+                  "value": "5"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Report Damaged Order",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Cookie",
+                "value": "ASP.NET_SessionId={{sessionId}}",
+                "description": "Set after login via legacy Account/userAuth or browser session",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/orders/1/damage?remark=Damaged&status=1&date=2024-06-01&qty=1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "orders",
+                "1",
+                "damage"
+              ],
+              "query": [
+                {
+                  "key": "remark",
+                  "value": "Damaged"
+                },
+                {
+                  "key": "status",
+                  "value": "1"
+                },
+                {
+                  "key": "date",
+                  "value": "2024-06-01"
+                },
+                {
+                  "key": "qty",
+                  "value": "1"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Damaged Orders",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Cookie",
+                "value": "ASP.NET_SessionId={{sessionId}}",
+                "description": "Set after login via legacy Account/userAuth or browser session",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n\r\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/orders/damaged",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "orders",
+                "damaged"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Record",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Cookie",
+                "value": "ASP.NET_SessionId={{sessionId}}",
+                "description": "Set after login via legacy Account/userAuth or browser session",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/orders/records/1?type=order",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "orders",
+                "records",
+                "1"
+              ],
+              "query": [
+                {
+                  "key": "type",
+                  "value": "order"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Cart Count",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Cookie",
+                "value": "ASP.NET_SessionId={{sessionId}}",
+                "description": "Set after login via legacy Account/userAuth or browser session",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/orders/cart/count",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "orders",
+                "cart",
+                "count"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Courier Service",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Cookie",
+                "value": "ASP.NET_SessionId={{sessionId}}",
+                "description": "Set after login via legacy Account/userAuth or browser session",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/orders/courier-service?storeId=1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "orders",
+                "courier-service"
+              ],
+              "query": [
+                {
+                  "key": "storeId",
+                  "value": "1"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Customer Report",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Cookie",
+                "value": "ASP.NET_SessionId={{sessionId}}",
+                "description": "Set after login via legacy Account/userAuth or browser session",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/orders/report/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "orders",
+                "report",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Product Details",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Cookie",
+                "value": "ASP.NET_SessionId={{sessionId}}",
+                "description": "Set after login via legacy Account/userAuth or browser session",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/orders/products/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "orders",
+                "products",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "04 - Inventory",
+      "item": [
+        {
+          "name": "Get SKU List",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Cookie",
+                "value": "ASP.NET_SessionId={{sessionId}}",
+                "description": "Set after login via legacy Account/userAuth or browser session",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/inventory/skus",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "inventory",
+                "skus"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get SKU By Id",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Cookie",
+                "value": "ASP.NET_SessionId={{sessionId}}",
+                "description": "Set after login via legacy Account/userAuth or browser session",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/inventory/skus/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "inventory",
+                "skus",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Save SKU",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Cookie",
+                "value": "ASP.NET_SessionId={{sessionId}}",
+                "description": "Set after login via legacy Account/userAuth or browser session",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"id\":  0,\r\n    \"qty\":  \"100\",\r\n    \"sku\":  \"SKU001\"\r\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/inventory/skus",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "inventory",
+                "skus"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Import Excel To DB",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Cookie",
+                "value": "ASP.NET_SessionId={{sessionId}}",
+                "description": "Set after login via legacy Account/userAuth or browser session",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/inventory/import?excel=CPL_20240601_file.xlsx",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "inventory",
+                "import"
+              ],
+              "query": [
+                {
+                  "key": "excel",
+                  "value": "CPL_20240601_file.xlsx"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "05 - Reports",
+      "item": [
+        {
+          "name": "Bind Report Types",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Cookie",
+                "value": "ASP.NET_SessionId={{sessionId}}",
+                "description": "Set after login via legacy Account/userAuth or browser session",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/reports/types?id=0&type=report",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "reports",
+                "types"
+              ],
+              "query": [
+                {
+                  "key": "id",
+                  "value": "0"
+                },
+                {
+                  "key": "type",
+                  "value": "report"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Month Wise Issued Report",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Cookie",
+                "value": "ASP.NET_SessionId={{sessionId}}",
+                "description": "Set after login via legacy Account/userAuth or browser session",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"fromDate\":  \"2024-01-01\",\r\n    \"toDate\":  \"2024-12-31\"\r\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/reports/month-wise-issued",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "reports",
+                "month-wise-issued"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Month Wise Purchase Report",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Cookie",
+                "value": "ASP.NET_SessionId={{sessionId}}",
+                "description": "Set after login via legacy Account/userAuth or browser session",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"fromDate\":  \"2024-01-01\",\r\n    \"toDate\":  \"31/12/2024\"\r\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/reports/month-wise-purchase",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "reports",
+                "month-wise-purchase"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Consolidated Report",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Cookie",
+                "value": "ASP.NET_SessionId={{sessionId}}",
+                "description": "Set after login via legacy Account/userAuth or browser session",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"fromDate\":  \"2024-01-01\",\r\n    \"toDate\":  \"2024-12-31\"\r\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/reports/consolidated",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "reports",
+                "consolidated"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Ordered Vs Approved Report",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Cookie",
+                "value": "ASP.NET_SessionId={{sessionId}}",
+                "description": "Set after login via legacy Account/userAuth or browser session",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"fromDate\":  \"2024-01-01\",\r\n    \"toDate\":  \"2024-12-31\"\r\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/reports/ordered-vs-approved",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "reports",
+                "ordered-vs-approved"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "06 - Charts",
+      "item": [
+        {
+          "name": "Column Chart",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Cookie",
+                "value": "ASP.NET_SessionId={{sessionId}}",
+                "description": "Set after login via legacy Account/userAuth or browser session",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/charts/column?fromDate=2024-01-01&toDate=2024-12-31&chart=orders",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "charts",
+                "column"
+              ],
+              "query": [
+                {
+                  "key": "fromDate",
+                  "value": "2024-01-01"
+                },
+                {
+                  "key": "toDate",
+                  "value": "2024-12-31"
+                },
+                {
+                  "key": "chart",
+                  "value": "orders"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Top Primes",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Cookie",
+                "value": "ASP.NET_SessionId={{sessionId}}",
+                "description": "Set after login via legacy Account/userAuth or browser session",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/charts/top-primes?fromDate=2024-01-01&toDate=2024-12-31&chart=primes",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "charts",
+                "top-primes"
+              ],
+              "query": [
+                {
+                  "key": "fromDate",
+                  "value": "2024-01-01"
+                },
+                {
+                  "key": "toDate",
+                  "value": "2024-12-31"
+                },
+                {
+                  "key": "chart",
+                  "value": "primes"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Top Products",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Cookie",
+                "value": "ASP.NET_SessionId={{sessionId}}",
+                "description": "Set after login via legacy Account/userAuth or browser session",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/charts/top-products?fromDate=2024-01-01&toDate=2024-12-31&pie=products",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "charts",
+                "top-products"
+              ],
+              "query": [
+                {
+                  "key": "fromDate",
+                  "value": "2024-01-01"
+                },
+                {
+                  "key": "toDate",
+                  "value": "2024-12-31"
+                },
+                {
+                  "key": "pie",
+                  "value": "products"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Pie Chart",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Cookie",
+                "value": "ASP.NET_SessionId={{sessionId}}",
+                "description": "Set after login via legacy Account/userAuth or browser session",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/charts/pie?fromDate=2024-01-01&toDate=2024-12-31&chart=orders&top=10",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "charts",
+                "pie"
+              ],
+              "query": [
+                {
+                  "key": "fromDate",
+                  "value": "2024-01-01"
+                },
+                {
+                  "key": "toDate",
+                  "value": "2024-12-31"
+                },
+                {
+                  "key": "chart",
+                  "value": "orders"
+                },
+                {
+                  "key": "top",
+                  "value": "10"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Legacy - Master",
+      "item": [
+        {
+          "name": "SaveCustomer",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Cookie",
+                "value": "ASP.NET_SessionId={{sessionId}}",
+                "description": "Set after login via legacy Account/userAuth or browser session",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"Name\":  \"Test\"\r\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/Master/SaveCustomer",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "Master",
+                "SaveCustomer"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "getMasterList",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Cookie",
+                "value": "ASP.NET_SessionId={{sessionId}}",
+                "description": "Set after login via legacy Account/userAuth or browser session",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/Master/getMasterList",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "Master",
+                "getMasterList"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "SaveWareHouse",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Cookie",
+                "value": "ASP.NET_SessionId={{sessionId}}",
+                "description": "Set after login via legacy Account/userAuth or browser session",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"WareHouseName\":  \"WH1\"\r\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/Master/SaveWareHouse",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "Master",
+                "SaveWareHouse"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "SaveStore",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Cookie",
+                "value": "ASP.NET_SessionId={{sessionId}}",
+                "description": "Set after login via legacy Account/userAuth or browser session",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"StoreName\":  \"S1\"\r\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/Master/SaveStore",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "Master",
+                "SaveStore"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "SaveUser",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Cookie",
+                "value": "ASP.NET_SessionId={{sessionId}}",
+                "description": "Set after login via legacy Account/userAuth or browser session",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"UserName\":  \"u@test.com\"\r\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/Master/SaveUser",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "Master",
+                "SaveUser"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "PullProductDetails",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Cookie",
+                "value": "ASP.NET_SessionId={{sessionId}}",
+                "description": "Set after login via legacy Account/userAuth or browser session",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/Master/PullProductDetails",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "Master",
+                "PullProductDetails"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "ProductMaster",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Cookie",
+                "value": "ASP.NET_SessionId={{sessionId}}",
+                "description": "Set after login via legacy Account/userAuth or browser session",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/Master/ProductMaster",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "Master",
+                "ProductMaster"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "SaveProduct",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Cookie",
+                "value": "ASP.NET_SessionId={{sessionId}}",
+                "description": "Set after login via legacy Account/userAuth or browser session",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"SKU\":  \"SKU001\"\r\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/Master/SaveProduct",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "Master",
+                "SaveProduct"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "getNotificationPrime",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Cookie",
+                "value": "ASP.NET_SessionId={{sessionId}}",
+                "description": "Set after login via legacy Account/userAuth or browser session",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/Master/getNotificationPrime",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "Master",
+                "getNotificationPrime"
+              ]
+            }
+          },
+          "response": []
+        }
+      ],
+      "description": "MVC JSON endpoints (backward compatible)"
+    },
+    {
+      "name": "Legacy - Orders",
+      "item": [
+        {
+          "name": "GetCustomers",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Cookie",
+                "value": "ASP.NET_SessionId={{sessionId}}",
+                "description": "Set after login via legacy Account/userAuth or browser session",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/Default/GetCustomers?prefix=test",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "Default",
+                "GetCustomers"
+              ],
+              "query": [
+                {
+                  "key": "prefix",
+                  "value": "test"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "AddToTempOrderTable",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Cookie",
+                "value": "ASP.NET_SessionId={{sessionId}}",
+                "description": "Set after login via legacy Account/userAuth or browser session",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/Default/AddToTempOrderTable?CustomerID=1&SKU=SKU001&Qty=1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "Default",
+                "AddToTempOrderTable"
+              ],
+              "query": [
+                {
+                  "key": "CustomerID",
+                  "value": "1"
+                },
+                {
+                  "key": "SKU",
+                  "value": "SKU001"
+                },
+                {
+                  "key": "Qty",
+                  "value": "1"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "PlaceOrder",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Cookie",
+                "value": "ASP.NET_SessionId={{sessionId}}",
+                "description": "Set after login via legacy Account/userAuth or browser session",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/Default/PlaceOrder?CustomerID=1&orderID=ORD-001&isApp=0",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "Default",
+                "PlaceOrder"
+              ],
+              "query": [
+                {
+                  "key": "CustomerID",
+                  "value": "1"
+                },
+                {
+                  "key": "orderID",
+                  "value": "ORD-001"
+                },
+                {
+                  "key": "isApp",
+                  "value": "0"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "getTempOrder",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Cookie",
+                "value": "ASP.NET_SessionId={{sessionId}}",
+                "description": "Set after login via legacy Account/userAuth or browser session",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/Default/getTempOrder?CustomerID=1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "Default",
+                "getTempOrder"
+              ],
+              "query": [
+                {
+                  "key": "CustomerID",
+                  "value": "1"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "getOrderList",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Cookie",
+                "value": "ASP.NET_SessionId={{sessionId}}",
+                "description": "Set after login via legacy Account/userAuth or browser session",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n\r\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/Default/getOrderList",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "Default",
+                "getOrderList"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "updateOrderDetails",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Cookie",
+                "value": "ASP.NET_SessionId={{sessionId}}",
+                "description": "Set after login via legacy Account/userAuth or browser session",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/Default/updateOrderDetails?id=1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "Default",
+                "updateOrderDetails"
+              ],
+              "query": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "deleterecord",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Cookie",
+                "value": "ASP.NET_SessionId={{sessionId}}",
+                "description": "Set after login via legacy Account/userAuth or browser session",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/Default/deleterecord?id=1&type=order",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "Default",
+                "deleterecord"
+              ],
+              "query": [
+                {
+                  "key": "id",
+                  "value": "1"
+                },
+                {
+                  "key": "type",
+                  "value": "order"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Legacy - Inventory",
+      "item": [
+        {
+          "name": "getSkuListWithQty",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Cookie",
+                "value": "ASP.NET_SessionId={{sessionId}}",
+                "description": "Set after login via legacy Account/userAuth or browser session",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/Inventory/getSkuListWithQty",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "Inventory",
+                "getSkuListWithQty"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "SaveSkuWithQty",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Cookie",
+                "value": "ASP.NET_SessionId={{sessionId}}",
+                "description": "Set after login via legacy Account/userAuth or browser session",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"id\":  0,\r\n    \"qty\":  \"10\",\r\n    \"sku\":  \"SKU001\"\r\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/Inventory/SaveSkuWithQty",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "Inventory",
+                "SaveSkuWithQty"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "ImportExcInDB",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Cookie",
+                "value": "ASP.NET_SessionId={{sessionId}}",
+                "description": "Set after login via legacy Account/userAuth or browser session",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/Inventory/ImportExcInDB?excel=file.xlsx",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "Inventory",
+                "ImportExcInDB"
+              ],
+              "query": [
+                {
+                  "key": "excel",
+                  "value": "file.xlsx"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Legacy - Charts",
+      "item": [
+        {
+          "name": "ColumnChartDateWise",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Cookie",
+                "value": "ASP.NET_SessionId={{sessionId}}",
+                "description": "Set after login via legacy Account/userAuth or browser session",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/Charts/ColumnChartDateWise?fromDate=2024-01-01&toDate=2024-12-31&chart=orders",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "Charts",
+                "ColumnChartDateWise"
+              ],
+              "query": [
+                {
+                  "key": "fromDate",
+                  "value": "2024-01-01"
+                },
+                {
+                  "key": "toDate",
+                  "value": "2024-12-31"
+                },
+                {
+                  "key": "chart",
+                  "value": "orders"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "TopPrimes",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Cookie",
+                "value": "ASP.NET_SessionId={{sessionId}}",
+                "description": "Set after login via legacy Account/userAuth or browser session",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/Charts/TopPrimes?fromDate=2024-01-01&toDate=2024-12-31&chart=primes",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "Charts",
+                "TopPrimes"
+              ],
+              "query": [
+                {
+                  "key": "fromDate",
+                  "value": "2024-01-01"
+                },
+                {
+                  "key": "toDate",
+                  "value": "2024-12-31"
+                },
+                {
+                  "key": "chart",
+                  "value": "primes"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Legacy - Reports",
+      "item": [
+        {
+          "name": "getMonthWiseIssuedReport",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Cookie",
+                "value": "ASP.NET_SessionId={{sessionId}}",
+                "description": "Set after login via legacy Account/userAuth or browser session",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"fromDate\":  \"2024-01-01\",\r\n    \"toDate\":  \"2024-12-31\"\r\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/Reports/getMonthWiseIssuedReport",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "Reports",
+                "getMonthWiseIssuedReport"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "getConsolidatedReport",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Cookie",
+                "value": "ASP.NET_SessionId={{sessionId}}",
+                "description": "Set after login via legacy Account/userAuth or browser session",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"fromDate\":  \"2024-01-01\",\r\n    \"toDate\":  \"2024-12-31\"\r\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/Reports/getConsolidatedReport",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "Reports",
+                "getConsolidatedReport"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:44300"
+    },
+    {
+      "key": "userName",
+      "value": "admin"
+    },
+    {
+      "key": "password",
+      "value": "password"
+    },
+    {
+      "key": "sessionId",
+      "value": ""
+    }
+  ]
+}
